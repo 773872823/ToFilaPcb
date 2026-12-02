@@ -1,0 +1,20 @@
+# ToFila PCB 解析 Bundle 配置层
+# 契约依据：dsh 0.2.x docs/config-catalog（@deepseek-ai/dsh-mcp-client：每 server 一行插件配置）
+- insert:
+    # 1) tofila-pcb MCP 服务器连接（Streamable HTTP，无状态端点）
+    - id: tofila-pcb
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: streamable-http
+        serverName: tofila-pcb
+        url: https://gerber.two-one.cn/api/mcp
+        headers: {}
+        toolCallTimeoutMs: 300000
+        startupTimeoutMs: 300000
+        closeTimeoutMs: 30000
+        expandTemplates: false
+        failOnStartupError: false
+        maxInstructionBytes: 32768
+    # 2) 随包插件：注册 pcb-parse Skill + 禁用破坏性删除工具
+    - id: tofila-pcb-skills
+      name: tofila-pcb-dsh

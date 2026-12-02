@@ -1,0 +1,33 @@
+{
+  "name": "tofila-pcb-dsh",
+  "version": "1.4.0",
+  "description": "ToFila PCB 解析技能包：PCB/Gerber 资料解析 + DFM 工艺审查（Skill + MCP 连接一键装进 DeepSeek Harness）",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/773872823/ToFilaPcb.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "pcb",
+    "gerber",
+    "dfm",
+    "skill"
+  ],
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills/"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.0"
+  }
+}
